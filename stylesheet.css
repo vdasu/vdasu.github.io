@@ -125,7 +125,18 @@ span.highlight {
   display: none;
 }
 
-#pub-toggle {
+/* Awards: show the first 10, the button reveals the rest */
+#award-list:not(.expanded) li:nth-child(n+11) {
+  display: none;
+}
+
+#award-toggle {
+  margin-left: 40px;
+  margin-bottom: 16px;
+}
+
+#pub-toggle,
+#award-toggle {
   font-family: "TeXGyrePagella", "Palatino Linotype", "Book Antiqua", Palatino, serif;
   font-size: 15px;
   color: #07889b;
@@ -136,7 +147,8 @@ span.highlight {
   cursor: pointer;
 }
 
-#pub-toggle:hover {
+#pub-toggle:hover,
+#award-toggle:hover {
   color: #e37222;
   border-color: #e37222;
 }
