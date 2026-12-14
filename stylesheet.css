@@ -121,10 +121,6 @@ span.highlight {
   background-color: #ffffd0;
 }
 
-#pub-list:not(.expanded) tr.pub-more {
-  display: none;
-}
-
 /* Awards: show the first 10, the button reveals the rest */
 #award-list:not(.expanded) li:nth-child(n+11) {
   display: none;
@@ -135,8 +131,14 @@ span.highlight {
   margin-bottom: 16px;
 }
 
+/* "Show all publications" is a link to publications.html that looks like the buttons */
+#pub-toggle {
+  display: inline-block;
+}
+
 #pub-toggle,
-#award-toggle {
+#award-toggle,
+#desc-toggle {
   font-family: "TeXGyrePagella", "Palatino Linotype", "Book Antiqua", Palatino, serif;
   font-size: 15px;
   color: #07889b;
@@ -148,7 +150,81 @@ span.highlight {
 }
 
 #pub-toggle:hover,
-#award-toggle:hover {
+#award-toggle:hover,
+#desc-toggle:hover {
   color: #e37222;
   border-color: #e37222;
+}
+
+/* Publications page (publications.html): papers grouped by year, descriptions shown on click */
+.pub-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pub-header {
+  padding: 20px 20px 0 20px;
+}
+
+.pub-nav a {
+  margin-left: 10px;
+}
+
+.pub-year {
+  font-size: 20px;
+  font-weight: normal;
+  color: #e37222;
+  border-bottom: 1px solid #ddd;
+  margin: 30px 20px 0 20px;
+  padding-bottom: 4px;
+}
+
+.pub-table {
+  width: 100%;
+  border: 0;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+
+.pub-img {
+  padding: 16px 20px;
+  width: 25%;
+  vertical-align: top;
+}
+
+.pub-info {
+  padding: 16px 20px;
+  width: 75%;
+  vertical-align: top;
+}
+
+.pub-desc {
+  margin-top: 6px;
+}
+
+.pub-desc > summary {
+  display: inline-block;
+  cursor: pointer;
+  color: #07889b;
+  list-style: none;
+}
+
+.pub-desc > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pub-desc > summary::after {
+  content: " \25BE";
+}
+
+.pub-desc[open] > summary::after {
+  content: " \25B4";
+}
+
+.pub-desc > summary:hover {
+  color: #e37222;
+}
+
+.pub-desc > p {
+  margin: 6px 0 0 0;
 }

@@ -102,6 +102,7 @@
                 <td style="padding-left:10px;">
                   <div style="height:275px;overflow:auto;">
                     <ul>
+                      <li><b>December 2026</b>: Our paper <i>Heimdall: Formally Verified Automated Migration of Legacy eBPF Programs to Rust</i> has been accepted at <a href="https://www.usenix.org/conference/usenixsecurity27">USENIX Security 2027</a>! 🎉</li>
                       <li><b>November 2026</b>: Our work on securing AI agents is out on <a href="https://arxiv.org/pdf/2611.35150">arXiv</a>. We design a novel security architecture that quantifies and bounds the influence an attack has on the system.</li>
                       <li><b>November 2026</b>: Selected as a <a href="https://risingstars.cs.washington.edu/">Rising Star in EECS 2026/27</a>! 🎉</li>
                       <li><b>November 2026</b>: Received the <i>Distinguished Reviewer Award</i> for ACM CCS 2026 artifact evaluation! 🎉</li>
@@ -220,10 +221,33 @@
 
               <tr>
                 <td colspan="2" style="padding-left:20px;">
-                  <button id="pub-toggle" onclick="togglePubs()">Show all publications ▾</button>
+                  <a id="pub-toggle" href="publications.html">Show all publications →</a>
                 </td>
               </tr>
 
+
+              <tr>
+                <td style="padding:20px;width:25%;vertical-align:middle">
+                  <div class="one">
+                    <img src='images/heimdall.png' width="160">
+                  </div>
+                </td>
+                <td style="padding:20px;width:75%;vertical-align:middle">
+                  <a href="https://arxiv.org/abs/2605.25411">
+                    <papertitle>Heimdall: Formally Verified Automated Migration of Legacy eBPF Programs to Rust
+                    </papertitle>
+                  </a>
+                  <br>
+                  <b>Vishnu Asutosh Dasu</b>, Monika Santra, Md Rafi ur Rashid, Ashish Kumar, Saeid Tizpaz-Niari, Gang Tan
+                  <br>
+                  <em>USENIX Security Symposium (USENIX Security), 2027</em>
+                  <b>(Acceptance Rate: 10.8%)</b>
+                  <br>
+                  <p>
+                    We develop Heimdall, an automated pipeline that uses LLMs to translate legacy eBPF programs from C to Rust and formally proves that each translation behaves the same as the original program. Heimdall produces proven-equivalent translations for 109 of 115 programs. It also finds and fixes nine bugs in real-world eBPF programs, two of which break KASLR by leaking kernel addresses to userspace.
+                  </p>
+                </td>
+              </tr>
 
               <tr>
                 <td style="padding:20px;width:25%;vertical-align:middle">
@@ -243,7 +267,7 @@
                   <b>(Acceptance Rate: 14.4%)</b>
                   <br>
                   <p>
-                    Modern Vision-Language Models (VLMs) are robust to visual jailbreaks that use single, holistic images, but their safety alignment does not account for harmful semantics that are distributed across multiple image fragments. We introduce split-image visual jailbreak attacks (SIVA) that exploit this misalignment, evolving from naive splitting to an adaptive white-box attack and culminating in a black-box transfer attack powered by a novel adversarial knowledge distillation (Adv-KD) algorithm. Across four state-of-the-art VLMs and three jailbreak datasets, our strongest attack achieves up to 44% higher transfer success than existing baselines, and we propose efficient ways to address this vulnerability in VLM safety alignment.
+                    We show that the safety alignment of Vision-Language Models (VLMs) does not account for harmful content that is split across multiple image fragments. We introduce split-image visual jailbreak attacks (SIVA), which include a black-box transfer attack based on a new adversarial knowledge distillation algorithm. Our strongest attack achieves up to 44% higher transfer success than existing baselines on four state-of-the-art VLMs.
                   </p>
                 </td>
               </tr>
@@ -266,7 +290,7 @@
                   <b>(Acceptance Rate: 24.0%)</b>
                   <br>
                   <p>
-                    Dataset Distillation (DD) is an emerging technique that creates compact synthetic datasets to train models efficiently, but incorporating privacy through Differential Privacy (DP) often leads to degraded performance due to noisy optimization. This work introduces a novel framework that decouples sampling from optimization and improves signal quality by operating in an informative subspace, all without increasing the privacy cost. On CIFAR-10, it achieves a 10.0% accuracy gain with 50 images per class and an 8.3% improvement using just one-fifth the data compared to prior state-of-the-art private DD methods.
+                    We develop a differentially private dataset distillation framework that decouples sampling from optimization and improves signal quality by operating in an informative subspace, without increasing the privacy cost. On CIFAR-10, it achieves a 10.0% accuracy gain with 50 images per class over prior state-of-the-art private methods.
                   </p>
                 </td>
               </tr>
@@ -323,436 +347,10 @@
                 </td>
               </tr>
 
-              <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/neufair.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://arxiv.org/pdf/2407.04268">
-                    <papertitle>NeuFair: Neural Network Fairness Repair with Dropout
-                    </papertitle>
-                  </a>
-                  <br>
-                  <b>Vishnu Asutosh Dasu</b>, Ashish Kumar, Saeid Tizpaz-Niari, Gang Tan
-                  <br>
-                  <em>The 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)</em>, 2024
-                  <b>(Acceptance Rate: 20.6%)</b>
-                  <br>
-                  <p>
-                    We develop randomized algorithms to mitigate unfairness in deep learning by dropping a subset of
-                    neurons from a trained neural network during at inference time. Our results show that a subset of
-                    neurons disparately contributes to unfairness and dropping them out during inference can improve
-                    fairness by up to 69%.
-                  </p>
-                </td>
-              </tr>
-
-              <tr class="pub-more">
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/llm_defense.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://arxiv.org/abs/2505.17089">
-                    <papertitle>Chain-of-Thought Driven Adversarial Scenario Extrapolation for Robust Language Models
-                    </papertitle>
-                  </a>
-                  <br>
-                  Md Rafi ur Rashid, <b>Vishnu Asutosh Dasu</b>, Ye Wang, Gang Tan, Shagufta Mehnaz
-                  <br>
-                  <em>40th Annual AAAI Conference on Artificial Intelligence (AAAI 2026)</em>
-                  <b>(Acceptance Rate: 22.65%, Selected for Oral Presentation)</b>
-                  <br>
-                  <p>
-                    Large Language Models (LLMs) face a range of safety risks, but existing defenses tend to be narrow or overly rigid. We introduce Adversarial Scenario Extrapolation (ASE), an inference-time method that uses Chain-of-Thought reasoning to help LLMs anticipate adversarial scenarios and generate safer, more seamless responses. ASE outperforms six state-of-the-art defenses across multiple benchmarks, achieving near-zero jailbreak success rates, reduced bias, and fewer rejections.
-                  </p>
-                </td>
-              </tr>
-
-              <tr class="pub-more">
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/fltrojan.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://arxiv.org/abs/2310.16152">
-                    <papertitle>Gradient-Free Privacy Leakage in Federated Language Models through Selective Weight Tampering
-                    </papertitle>
-                  </a>
-                  <br>
-                  Md Rafi ur Rashid, <b>Vishnu Asutosh Dasu</b>, Kang Gu, Najrin Sultana, Shagufta Mehnaz
-                  <br>
-                  <em>26th Privacy Enhancing Technologies Symposium (PETS)</em>, 2026
-                  <b>(Acceptance Rate: 20%)</b>
-                  <br>
-                  <p>
-                    We introduce two novel privacy leakage attacks against federated language models. First, we show
-                    that intermediate model snapshots can leak more sensitive data than the final trained model. Second,
-                    we show that tampering with a model's selective weights responsible for memorizing sensitive data
-                    can aggravate privacy leakage. Our best-performing method outperforms existing attacks with stronger
-                    adversary assumptions.
-                  </p>
-                </td>
-              </tr>
-
-               <tr class="pub-more">
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/dlsp_dedup.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://arxiv.org/abs/2504.00638">
-                    <papertitle>Impact of Data Duplication on Deep Neural Network-Based Image Classifiers: Robust vs. Standard Models
-                    </papertitle>
-                  </a>
-                  <br>
-                  Alireza Aghabagherloo, Aydin Abadi, Sumanta Sarkar, <b>Vishnu Asutosh Dasu</b>, Bart Preneel
-                  <br>
-                  <em>IEEE Deep Learning Security and Privacy Workshop (DLSP)</em>, IEEE S&P 2025
-                  <b>(Acceptance Rate: 61.5%)</b>
-                  <br>
-                  <p>
-                    We study the impact of duplicated images in training sets on image classifier performance, showing that duplication negatively affects training efficiency and accuracy, especially in adversarially trained models. The detrimental effect is more pronounced when duplication is uneven across classes, and increasing uniform duplication offers no significant accuracy improvement.
-                  </p>
-                </td>
-              </tr>
-
-              <tr class="pub-more">
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/evoquerbot.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a
-                    href="https://www.amazon.science/alexa-prize/proceedings/evoquerbot-a-multimedia-chatbot-leveraging-synthetic-data-for-cross-domain-assistance">
-                    <papertitle>EvoquerBot: A multimedia chatbot leveraging synthetic data for cross-domain assistance
-                    </papertitle>
-                  </a>
-                  <br>
-                  <a href="https://www.amazon.science/alexa-prize/teams/evoquerbot-taskbot-challenge-2">Team
-                    EvoquerBOT</a>, Penn State University
-                  <br>
-                  <em>Alexa Prize TaskBot Challenge 2 Proceedings</em>, 2023
-                  <br>
-                  <p>
-                    EvoquerBot is a multimedia chatbot developed for the TaskBot challenge, aimed at assisting users
-                    with cooking and DIY tasks in a single session. The bot addresses challenges like short development
-                    time, data quality, multimedia responses, and tailored conversation flow using agile classifier
-                    development, data augmentation, multimedia response design, and domain-specific dialogue state
-                    machines, ultimately improving user experience through superior task recommendations.
-                  </p>
-                </td>
-              </tr>
-
-              <tr class="pub-more">
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/new_results_ml.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://ieeexplore.ieee.org/document/10108966">
-                    <papertitle>New Results on Machine Learning-Based Distinguishers
-                    </papertitle>
-                  </a>
-                  <br>
-                  Anubhab Baksi, Jakub Breier, <strong>Vishnu Asutosh Dasu</strong>, Xiaolu Hou, Hyunji Kim, Hwajeong
-                  Seo
-                  <br>
-                  <em>IEEE Access</em>, 2023
-                  <b>(Acceptance Rate: 27.0%)</b>
-                  <br>
-                  <a href="https://eprint.iacr.org/2021/1400.pdf">ePrint</a>
-                  <p></p>
-                  <p>
-                    We show new machine learning differential distinguishers for unkeyed and round-reduced versions of
-                    SPECK-32, SPECK-128, ASCON, SIMECK-32, SIMECK-64, and SKINNY-128. Our comprehensive experiments
-                    utilize neural networks and support vector machines in various settings and numerous input
-                    difference tuples.
-                  </p>
-                </td>
-              </tr>
-
-              <tr class="pub-more">
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/provfl.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://dl.acm.org/doi/10.1145/3560830.3563729">
-                    <papertitle>PROV-FL: Privacy-preserving Round Optimal Verifiable Federated Learning
-                    </papertitle>
-                  </a>
-                  <br>
-                  <strong>Vishnu Asutosh Dasu</strong>, Sumanta Sarkar, Kalikinkar Mandal
-                  <br>
-                  <em>ACM Workshop on Artificial Intelligence and Security (AISec)</em>, ACM CCS
-                  2022
-                  <b>(Acceptance Rate: 35.0%)</b>
-                  <br>
-                  <p>
-                    We propose PROV-FL, a secure and private federated learning protocol. PROV-FL utilizes homomorphic
-                    encryption and differential privacy to provide strong privacy guarantees. It is resilient to user
-                    dropouts/joins, supports verifiable aggregation, and requires only a single round of communication
-                    without a full-trusted third party.
-                  </p>
-                </td>
-              </tr>
-
-              <tr class="pub-more">
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/sca_pic.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://tches.iacr.org/index.php/TCHES/article/download/9485/9029">
-                    <papertitle>Side Channel Attack On Stream Ciphers: A Three-Step Approach To State/Key Recovery
-                    </papertitle>
-                  </a>
-                  <br>
-                  Satyam Kumar, <strong>Vishnu Asutosh Dasu</strong>, Anubhab Baksi, Santanu Sarkar, Dirmanto Jap, Jakub
-                  Breier, Shivam Bhasin
-                  <br>
-                  <em>IACR Conference on Cryptographic Hardware and Embedded Systems (CHES)</em>, 2022
-                  <b>(Acceptance Rate: 18.6%)</b>
-                  <br>
-                  <a href="https://bitbucket.org/anubhab001/trivium-3step-sca/src/master/">code </a> (Artifact
-                  Evaluated)
-                  <p></p>
-                  <p>
-                    We propose an end-to-end solution to perform SCA on stream ciphers by combining automated tools such
-                    as ML, MILP, and SMT. We demonstrate its efficacy by taking electromagnetic traces from a 32-bit
-                    software platform and performing SCA on the TRIVIUM stream cipher.
-                  </p>
-                </td>
-              </tr>
-
-              <tr class="pub-more">
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/indocrypt_bp.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://link.springer.com/chapter/10.1007/978-3-030-92518-5_7">
-                    <papertitle>Three Input Exclusive-OR Gate Support for Boyar-Peralta's Algorithm</papertitle>
-                  </a>
-                  <br>
-                  Anubhab Baksi, <strong>Vishnu Asutosh Dasu</strong>, Banashri Karmakar, Anupam Chattopadhyay, Takanori
-                  Isobe
-                  <br>
-                  <em>INDOCRYPT</em>, 2021
-                  <b>(Acceptance Rate: 41.5%)</b>
-                  <br>
-                  <a href="https://youtu.be/Bf5WiV-u0mA?t=159">talk</a> /
-                  <a href="https://eprint.iacr.org/2021/1400.pdf">ePrint</a> /
-                  <a href="https://bitbucket.org/vdasu_edu/boyar-peralta-xor3/src/master/">code </a>
-                  <p></p>
-                  <p>
-                    We develop a method to extend the <a
-                      href="https://link.springer.com/chapter/10.1007/978-3-642-13193-6_16">Boyar-Peralta's
-                      algorithm</a> to use XOR3 gates, add XOR3 gates to existing XOR2 implementations, and
-                    show several SOTA results on the linear layers of block ciphers using different logic libraries.
-                  </p>
-                </td>
-              </tr>
-
-              <!-- <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/circuit.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://link.springer.com/chapter/10.1007/978-3-030-81645-2_30">
-                    <papertitle>POSTER: Optimizing Device Implementation of Linear Layers with Automated Tools
-                    </papertitle>
-                  </a>
-                  <br>
-                  Anubhab Baksi, Banashri Karmakar, <strong>Vishnu Asutosh Dasu</strong>
-                  <br>
-                  <em>International Conference on Applied Cryptography and Network Security (ACNS)</em>, 2021
-                  <br>
-                  <a href="https://bitbucket.org/anubhab001/linear-layer-smt/src">code </a>
-                  <p></p>
-                  <p>
-                    We develop automated tools using SMT and MILP techniques to generate low cost implementations of the
-                    linear layers used in ciphers.
-                  </p>
-                </td>
-              </tr> -->
-
-              <!-- <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/circuit.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://link.springer.com/chapter/10.1007/978-3-030-81645-2_29">
-                    <papertitle>POSTER: Another Look at Boyar-Peralta's Algorithm</papertitle>
-                  </a>
-                  <br>
-                  Anubhab Baksi, Banashri Karmakar, <strong>Vishnu Asutosh Dasu</strong>
-                  <br>
-                  <em>International Conference on Applied Cryptography and Network Security (ACNS)</em>, 2021
-                  <br>
-                  <a href="https://bitbucket.org/anubhab001/boyar-peralta-xor3/src/master/">code </a>
-                  <p></p>
-                  <p>
-                    We present an extension of the <a
-                      href="https://link.springer.com/chapter/10.1007/978-3-642-13193-6_16">Boyar-Peralta's
-                      algorithm</a> to generate implementations of linear layes using XOR2 and XOR3 gates. We show new
-                    results on the <i>AES MixColumn</i> matrix using XOR3 gates.
-                  </p>
-                </td>
-              </tr> -->
-
-              <!-- <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/ascon_svm.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a
-                    href="https://www.esat.kuleuven.be/cosic/events/silc2020/wp-content/uploads/sites/4/2020/10/Submission4.pdf">
-                    <papertitle>Following-up On Machine Learning Assisted Differential Distinguishers</papertitle>
-                  </a>
-                  <br>
-                  Anubhab Baksi, Jakub Breier, <strong>Vishnu Asutosh Dasu</strong>, Xiaoyang Dong, Chen Yi
-                  <br>
-                  <em>Security and Implementation of Lightweight Cryptography Workshop (SILC)</em>, EUROCRYPT 2021
-                  <p></p>
-                  <p>
-                    We develop ML-assisted differential distinguishers using SVMs and MLPs for round-reduced variants of
-                    the ASCON, SIMECK-32, and SIMECK-64 ciphers.
-                  </p>
-                </td>
-              </tr>
-
-              <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/silc_speck.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a
-                    href="https://www.esat.kuleuven.be/cosic/events/silc2020/wp-content/uploads/sites/4/2021/09/Submission10.pdf">
-                    <papertitle>Machine Learning Attacks On SPECK</papertitle>
-                  </a>
-                  <br>
-                  Anubhab Baksi, Jakub Breier, <strong>Vishnu Asutosh Dasu</strong>, Xiaolu Hou
-                  <br>
-                  <em>Security and Implementation of Lightweight Cryptography Workshop (SILC)</em>, EUROCRYPT 2021
-                  <p></p>
-                  <p>
-                    We develop ML-assisted differential distinguishers using MLPs for the round-reduced SPECK-32 cipher.
-                  </p>
-                </td>
-              </tr>  -->
-
-              <tr class="pub-more">
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/aes_mc_silc.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a
-                    href="https://www.esat.kuleuven.be/cosic/events/silc2020/wp-content/uploads/sites/4/2020/10/Submission1.pdf">
-                    <papertitle>Further Insights On Implementation Of The Linear Layer</papertitle>
-                  </a>
-                  <br>
-                  Anubhab Baksi, Banashri Karmakar, <strong>Vishnu Asutosh Dasu</strong>, Dhiman Saha, Anupam
-                  Chattopadhyay
-                  <br>
-                  <em>Security and Implementation of Lightweight Cryptography Workshop (SILC)</em>, EUROCRYPT 2021
-                  <p></p>
-                  <p>
-                    We provide new insights for different notions of XOR count, develop methods to find sequential XOR
-                    count implementations using SMT and MILP, and present new results using XOR3 gates on the <i>AES
-                      MixColumn</i> matrix.
-                  </p>
-                </td>
-              </tr>
-
-              <tr class="pub-more">
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/lighter-r.png' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://ieeexplore.ieee.org/abstract/document/9088027">
-                    <papertitle>LIGHTER-R: Optimized Reversible Circuit Implementation For SBoxes</papertitle>
-                  </a>
-                  <br>
-                  <strong>Vishnu Asutosh Dasu</strong>, Anubhab Baksi, Sumanta Sarkar, Anupam Chattopadhyay
-                  <br>
-                  <em>IEEE International System-on-Chip Conference (SOCC)</em>, 2019
-                  <br>
-                  <a href="https://github.com/vdasu/lighter-r">code</a>
-                  <p></p>
-                  <p>
-                    We develop a framework that extends <a href="https://eprint.iacr.org/2017/101.pdf">LIGHTER</a> to
-                    add support for generating optimized implementations of 4x4 SBoxes using reversible logic libraries.
-                  </p>
-                </td>
-              </tr>
-
-              <tr class="pub-more">
-                <td style="padding:20px;width:25%;vertical-align:middle">
-                  <div class="one">
-                    <img src='images/re_ganspace.jpg' width="160">
-                  </div>
-                </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-                  <a href="https://zenodo.org/record/6574645/files/article.pdf">
-                    <papertitle>[Re] GANSpace: Discovering Interpretable GAN Controls</papertitle>
-                  </a>
-                  <br>
-                  <strong>Vishnu Asutosh Dasu</strong>, Midhush Manohar T.K.
-                  <br>
-                  <em>ReScience C, Volume 8, Issue 2</em>, 2022
-                  <br>
-                  <a href="https://rescience.github.io/bibliography/Dasu_2022.html">project page</a> /
-                  <a href="https://dagshub.com/midsterx/Re-GANSpace">code </a> (Artifact
-                  Evaluated) /
-                  <a href="https://openreview.net/forum?id=BtZVD2f7n0F">openreview</a> /
-                  <a href="https://colab.research.google.com/drive/1H5EApX3urHmfhhMLGFjzbJfXD73Qjtw3">colab</a> /
-                  <a
-                    href="https://towardsdatascience.com/wrapping-up-the-papers-with-code-ml-reproducibility-challenge-spring-2021-451777f89526">blog</a>
-                  <p></p>
-                  <p>
-                    We reproduce the results and validate the claims presented in <a
-                      href="https://arxiv.org/abs/2004.02546">GANSpace: Discovering Interpretable GAN Controls</a>.
-                  </p>
-                </td>
-              </tr>
-
             </tbody>
           </table>
 
           <script>
-            function togglePubs() {
-              var list = document.getElementById('pub-list');
-              var btn = document.getElementById('pub-toggle');
-              list.classList.toggle('expanded');
-              btn.textContent = list.classList.contains('expanded')
-                ? 'Show top conference papers only ▴'
-                : 'Show all publications ▾';
-            }
-
             function toggleAwards() {
               var list = document.getElementById('award-list');
               var btn = document.getElementById('award-toggle');
