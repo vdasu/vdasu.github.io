@@ -138,7 +138,8 @@ span.highlight {
 
 #pub-toggle,
 #award-toggle,
-#desc-toggle {
+#desc-toggle,
+#author-filter {
   font-family: "TeXGyrePagella", "Palatino Linotype", "Book Antiqua", Palatino, serif;
   font-size: 15px;
   color: #07889b;
@@ -151,7 +152,8 @@ span.highlight {
 
 #pub-toggle:hover,
 #award-toggle:hover,
-#desc-toggle:hover {
+#desc-toggle:hover,
+#author-filter:hover {
   color: #e37222;
   border-color: #e37222;
 }
@@ -164,6 +166,12 @@ span.highlight {
 
 .pub-header {
   padding: 20px 20px 0 20px;
+}
+
+.pub-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .pub-nav a {

@@ -31,15 +31,20 @@
           <a href="#y2021">2021</a>
           <a href="#y2019">2019</a>
       </p>
-      <button id="desc-toggle" onclick="toggleDescriptions()" aria-pressed="false">Show all descriptions ▾</button>
+      <div class="pub-controls">
+        <button id="desc-toggle" onclick="toggleDescriptions()" aria-pressed="false">Show all descriptions ▾</button>
+        <button id="author-filter" onclick="toggleFirstAuthor()" aria-pressed="false">Show first-author papers only</button>
+      </div>
     </div>
 
-    <!-- Preprints first, then one block per year, newest first. To add a paper, copy a <tr> ... </tr> entry into the right block. -->
+    <!-- Preprints first, then one block per year, newest first. To add a paper, copy a <tr> ... </tr> entry into the right block.
+         A first-author (or equal-contribution first author) paper has <tr class="first-author">, which the
+         "Show first-author papers only" button uses. -->
     <div class="pub-years">
       <h2 class="pub-year" id="preprints">Preprints</h2>
       <table class="pub-table">
         <tbody>
-          <tr>
+          <tr class="first-author">
             <td class="pub-img">
               <img src='images/trident.png' width="160" alt="">
             </td>
@@ -61,7 +66,7 @@
             </td>
           </tr>
 
-          <tr>
+          <tr class="first-author">
             <td class="pub-img">
               <img src='images/code_hallucination.png' width="160" alt="">
             </td>
@@ -110,7 +115,7 @@
       <h2 class="pub-year" id="y2027">2027</h2>
       <table class="pub-table">
         <tbody>
-          <tr>
+          <tr class="first-author">
             <td class="pub-img">
               <img src='images/heimdall.png' width="160" alt="">
             </td>
@@ -188,7 +193,7 @@
             </td>
           </tr>
 
-          <tr>
+          <tr class="first-author">
             <td class="pub-img">
               <img src='images/llm_fairness.png' width="160" alt="">
             </td>
@@ -285,7 +290,7 @@
             </td>
           </tr>
 
-          <tr>
+          <tr class="first-author">
             <td class="pub-img">
               <img src='images/epmpd.png' width="160" alt="">
             </td>
@@ -319,7 +324,7 @@
       <h2 class="pub-year" id="y2024">2024</h2>
       <table class="pub-table">
         <tbody>
-          <tr>
+          <tr class="first-author">
             <td class="pub-img">
               <img src='images/neufair.png' width="160" alt="">
             </td>
@@ -412,7 +417,7 @@
       <h2 class="pub-year" id="y2022">2022</h2>
       <table class="pub-table">
         <tbody>
-          <tr>
+          <tr class="first-author">
             <td class="pub-img">
               <img src='images/provfl.png' width="160" alt="">
             </td>
@@ -468,7 +473,7 @@
             </td>
           </tr>
 
-          <tr>
+          <tr class="first-author">
             <td class="pub-img">
               <img src='images/re_ganspace.jpg' width="160" alt="">
             </td>
@@ -659,7 +664,7 @@
       <h2 class="pub-year" id="y2019">2019</h2>
       <table class="pub-table">
         <tbody>
-          <tr>
+          <tr class="first-author">
             <td class="pub-img">
               <img src='images/lighter-r.png' width="160" alt="">
             </td>
@@ -695,6 +700,26 @@
       document.querySelectorAll('details.pub-desc').forEach(function (d) { d.open = open; });
       btn.setAttribute('aria-pressed', open);
       btn.textContent = open ? 'Hide all descriptions ▴' : 'Show all descriptions ▾';
+    }
+
+    // Show only the rows marked class="first-author". A block with no such paper is hidden
+    // together with its link in the "Jump to" row.
+    function toggleFirstAuthor() {
+      var btn = document.getElementById('author-filter');
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      document.querySelectorAll('.pub-year').forEach(function (heading) {
+        var table = heading.nextElementSibling;
+        var shown = 0;
+        table.querySelectorAll('tr').forEach(function (row) {
+          row.hidden = on && !row.classList.contains('first-author');
+          if (!row.hidden) shown++;
+        });
+        heading.hidden = table.hidden = (shown === 0);
+        var link = document.querySelector('.pub-nav a[href="#' + heading.id + '"]');
+        if (link) link.hidden = (shown === 0);
+      });
+      btn.setAttribute('aria-pressed', on);
+      btn.textContent = on ? 'Show all papers' : 'Show first-author papers only';
     }
   </script>
 
