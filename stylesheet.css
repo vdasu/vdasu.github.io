@@ -236,3 +236,9 @@ span.highlight {
 .pub-desc > p {
   margin: 6px 0 0 0;
 }
+
+/* Highlighted papers on the publications page: <tr class="highlight"> */
+.pub-table tr.highlight td,
+span.highlight {
+  background-color: #ffffd0;
+}
